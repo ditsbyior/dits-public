@@ -1,0 +1,28 @@
+# DITS - VERIFY SHA256SUMS
+# Checks every file listed in every SHA256SUMS.txt on each push and pull request.
+name: verify-sha256
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every SHA256SUMS.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          found=0
+          while IFS= read -r -d '' sums; do
+            dir="$(dirname "$sums")"
+            case "$dir" in ./_TEMPLATE*) continue;; esac
+            found=1
+            echo "== $sums"
+            ( cd "$dir" && sha256sum -c --strict SHA256SUMS.txt )
+          done < <(find . -name SHA256SUMS.txt -not -path './.git/*' -print0)
+          [ "$found" = 1 ] || { echo "No SHA256SUMS.txt found"; exit 1; }
+          echo "ALL FILES MATCH"

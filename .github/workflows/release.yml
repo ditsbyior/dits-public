@@ -1,0 +1,44 @@
+# DITS - PUBLISH A RELEASE
+# Push a tag like D20625-REV-C. This checks the SHA256SUMS of that DITS folder,
+# then publishes a release with every file in the folder plus SHA256SUMS.txt.
+# Release immutability is ON for this repo: once published, files can't change.
+name: release
+on:
+  push:
+    tags:
+      - 'D*-REV-*'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find folder, verify, publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          num="${TAG%%-REV-*}"
+          rev="${TAG##*-REV-}"
+          dir="$(find . -maxdepth 1 -type d -name "${num}-*" | head -n1)"
+          [ -n "$dir" ] || { echo "No folder for $num"; exit 1; }
+          ( cd "$dir" && sha256sum -c --strict SHA256SUMS.txt )
+          title="$num - $(basename "$dir" | sed "s/^${num}-//; s/-/ /g") - REV $rev"
+          mapfile -t files < <(find "$dir" -type f -not -name README.md | sort)
+          notes="$(mktemp)"
+          {
+            echo "DITS $num REV $rev. Check every download against SHA256SUMS.txt before you open or run it."
+            echo
+            echo "Windows: Get-FileHash <file> -Algorithm SHA256"
+            echo "Mac/Linux: shasum -a 256 <file>"
+            echo
+            echo '```'
+            cat "$dir/SHA256SUMS.txt"
+            echo '```'
+            echo
+            echo "Docs CC BY-NC-ND 4.0. Scripts MIT. DITS BY IOR."
+          } > "$notes"
+          gh release create "$TAG" "${files[@]}" --title "$title" --notes-file "$notes" --verify-tag

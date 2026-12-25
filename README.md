@@ -2,6 +2,8 @@
 
 # DITS PUBLIC - Do It Together Systems
 
+[![verify-sha256](https://github.com/ditsbyior/dits-public/actions/workflows/verify-sha256.yml/badge.svg)](https://github.com/ditsbyior/dits-public/actions/workflows/verify-sha256.yml)
+
 Free, tested how-to guides by CMAX. DITS BY IOR.
 
 ## What is a DITS?
@@ -36,8 +38,11 @@ A DITS is a step-by-step guide for one real job, like moving your school email i
 |---|---|---|---|
 | [D20625](D20625-MTU-EMAIL-TO-GMAIL/) | MTU EMAIL TO GMAIL - keep every Husky email before mtu.edu retires 01-04-2027 | C | RELEASED |
 
+## Get new DITS
+Every DITS rev is published under [Releases](https://github.com/ditsbyior/dits-public/releases) with its files and checksums. Releases are locked once published, so a download always matches its SHA256. Click Watch > Custom > Releases to get an email for each new DITS.
+
 ## Something not working?
 Open an issue using the "DITS step did not work" form: DITS number, step number, what you saw. Blur every email address in screenshots. Never post passwords, codes, tokens or private mail.
 
 ## License
-Content CC BY-NC-ND 4.0: free to share for personal use with credit. No commercial use, resale or redistribution of the docs or the DITS format without written consent of IOR, LLC. SOME RIGHTS RESERVED. DITS BY IOR.
+Docs CC BY-NC-ND 4.0: free to share for personal use with credit. No commercial use, resale or redistribution of the docs or the DITS format without written consent of IOR, LLC. Scripts (every scripts/ folder) are MIT, so you can fix and duplicate them. See [LICENSE](LICENSE) and [LICENSE-SCRIPTS](LICENSE-SCRIPTS). SOME RIGHTS RESERVED. DITS BY IOR.

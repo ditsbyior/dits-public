@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use or share a DITS, please credit it like this."
+title: "DITS PUBLIC - Do It Together Systems"
+type: software
+authors:
+  - alias: CMAX
+    affiliation: "IOR, LLC (DITS BY IOR)"
+repository-code: "https://github.com/ditsbyior/dits-public"
+license: CC-BY-NC-ND-4.0
+keywords:
+  - dits
+  - diy
+  - how-to
+abstract: "Free, tested step-by-step guides by CMAX. Each DITS has a number, a rev letter, a 13-step procedure, an AI prompt and checksummed scripts."
