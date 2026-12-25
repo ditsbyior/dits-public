@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/dits-cmax.png" width="180" alt="CMAX DITS memoji"></p>
+
 # DITS PUBLIC - Do It Together Systems
 
 Free, tested how-to guides by CMAX. DITS BY IOR.

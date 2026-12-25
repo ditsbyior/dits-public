@@ -1,5 +1,7 @@
 # D20625 - MTU EMAIL TO GMAIL (REV C)
 
+<img src="../assets/d20625-it-setup.png" width="180" alt="DITS IT setup memoji" align="right">
+
 Michigan Tech retires alumni email accounts on 01-04-2027. Forwarding sign-up closes 12-31-2026 (apps.mtu.edu > Alumni Email Address).
 
 This DITS duplicates your whole mtu.edu Google mailbox into your personal Gmail, keeps a 3-2-1 backup, and moves your logins. Done in 13 steps.
