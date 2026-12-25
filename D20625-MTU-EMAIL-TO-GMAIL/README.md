@@ -1,4 +1,4 @@
-# D20625 - MTU EMAIL TO GMAIL (REV B)
+# D20625 - MTU EMAIL TO GMAIL (REV C)
 
 Michigan Tech retires alumni email accounts on 01-04-2027. Forwarding sign-up closes 12-31-2026 (apps.mtu.edu > Alumni Email Address).
 
@@ -26,7 +26,7 @@ Independent guide by a Michigan Tech alumnus. Not affiliated with or endorsed by
 ## Files
 | FILE | WHAT |
 |---|---|
-| DITS - MTU EMAIL TO GMAIL - PUBLIC - REV B_12232026.pdf | The DITS |
+| DITS - MTU EMAIL TO GMAIL - REV C_12252026.pdf | The DITS |
 | D20625 AI PROMPT - REV B.txt | The whole AI prompt, plain text (same as PDF section 9) |
 | scripts/mtu2gmail.py | Path A script |
 | SHA256SUMS.txt | SHA256 of every file above |
@@ -38,3 +38,6 @@ Independent guide by a Michigan Tech alumnus. Not affiliated with or endorsed by
 
 ## Something not working?
 Open an issue (use the "DITS step did not work" form). Never post passwords, codes, tokens, credentials.json or token files.
+
+## What CMAX uses (referral disclosure)
+Any AI assistant works with this DITS. I use Hark, the AI assistant that helped me run this whole move. Friend link: https://hark.com/r/DNWYS7 (referral link; if you join, I may get a free month). A DITS on how I set up Hark safely is coming next.

@@ -32,7 +32,7 @@ A DITS is a step-by-step guide for one real job, like moving your school email i
 ## Current DITS
 | DITS | TITLE | REV | STATUS |
 |---|---|---|---|
-| [D20625](D20625-MTU-EMAIL-TO-GMAIL/) | MTU EMAIL TO GMAIL - keep every Husky email before mtu.edu retires 01-04-2027 | B | DRAFT |
+| [D20625](D20625-MTU-EMAIL-TO-GMAIL/) | MTU EMAIL TO GMAIL - keep every Husky email before mtu.edu retires 01-04-2027 | C | RELEASED |
 
 ## Something not working?
 Open an issue using the "DITS step did not work" form: DITS number, step number, what you saw. Blur every email address in screenshots. Never post passwords, codes, tokens or private mail.
