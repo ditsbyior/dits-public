@@ -36,7 +36,7 @@ A DITS is a step-by-step guide for one real job, like moving your school email i
 ## Current DITS
 | DITS | TITLE | REV | STATUS |
 |---|---|---|---|
-| [D20625](D20625-MTU-EMAIL-TO-GMAIL/) | MTU EMAIL TO GMAIL - keep every Husky email before mtu.edu retires 01-04-2027 | C | RELEASED |
+| [D20625](D20625-MTU-EMAIL-TO-GMAIL/) | MTU EMAIL TO GMAIL - keep every Husky email before mtu.edu retires 01-04-2027 | D | RELEASED |
 
 ## Get new DITS
 Every DITS rev is published under [Releases](https://github.com/ditsbyior/dits-public/releases) with its files and checksums. Releases are locked once published, so a download always matches its SHA256. Click Watch > Custom > Releases to get an email for each new DITS.

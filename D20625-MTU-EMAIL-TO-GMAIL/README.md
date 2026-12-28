@@ -1,4 +1,4 @@
-# D20625 - MTU EMAIL TO GMAIL (REV C)
+# D20625 - MTU EMAIL TO GMAIL (REV D)
 
 <img src="../assets/d20625-it-setup.png" width="180" alt="DITS IT setup memoji" align="right">
 
@@ -19,7 +19,7 @@ Independent guide by a Michigan Tech alumnus. Not affiliated with or endorsed by
 ## Files
 | FILE | WHAT |
 |---|---|
-| DITS - MTU EMAIL TO GMAIL - REV C_12252026.pdf | The DITS |
+| DITS - MTU EMAIL TO GMAIL - REV D_12282026.pdf | The DITS |
 | D20625 AI PROMPT - REV C.txt | The whole AI prompt, plain text (same as PDF section 9) |
 | scripts/mtu2gmail.py | Path B script |
 | SHA256SUMS.txt | SHA256 of every file above |
@@ -28,6 +28,10 @@ Independent guide by a Michigan Tech alumnus. Not affiliated with or endorsed by
 - Windows: `Get-FileHash .\scripts\mtu2gmail.py -Algorithm SHA256`
 - Mac: `shasum -a 256 scripts/mtu2gmail.py`
 - Linux: `sha256sum -c SHA256SUMS.txt`
+
+## What changed in REV D (12-28-2026)
+- Script REV C: Windows "ascii codec can't encode" errors on emails with accented letters or curly quotes are fixed. If you hit them, download the new script, check its SHA256, and rerun `copy`; it retries only the failed ones. Thank you u/Jafranci715 on r/MTU for finding it, posting the fix and testing it.
+- Sign-in or forwarding sign-up error: use an incognito window signed in only to your MTU account (tip from r/MTU readers).
 
 ## Something not working?
 Open an issue (use the "DITS step did not work" form). Never post passwords, codes, tokens, credentials.json or token files.

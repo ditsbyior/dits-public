@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # =====================================================================
-# mtu2gmail.py  |  DITS D20625  |  SCRIPT REV B  |  12-23-2026  |  CMAX
+# mtu2gmail.py  |  DITS D20625  |  SCRIPT REV C  |  12-28-2026  |  CMAX
 # Duplicate every email in a school Google (Gmail) account into a
 # personal Gmail account, under ONE label, with no duplicates on rerun.
 #
@@ -9,6 +9,10 @@
 #   Windows : Get-FileHash .\mtu2gmail.py -Algorithm SHA256
 #   Mac     : shasum -a 256 mtu2gmail.py
 #   Linux   : sha256sum mtu2gmail.py
+#
+# REV C 12-28-2026: messages with accented letters or curly quotes failed
+#   on Windows ("ascii codec can't encode"). Non-ASCII messages now use
+#   the resumable upload. Fix and report by u/Jafranci715 on r/MTU. Thank you.
 #
 # PROBLEMS: github.com/ditsbyior/dits-public/issues (never post passwords,
 #   codes, tokens, credentials.json or token_*.json files).
@@ -32,7 +36,7 @@
 #
 # SETUP (once): pip install google-api-python-client google-auth-oauthlib
 #   Put YOUR OWN OAuth "Desktop app" client file next to this script as
-#   credentials.json (see the DITS, section 5). No one else's keys.
+#   credentials.json (see the DITS, section 5B). No one else's keys.
 #
 # USE
 #   python3 mtu2gmail.py login            # sign in SOURCE, then DEST (browser)
@@ -45,7 +49,7 @@
 import argparse, base64, csv, json, os, sys, time, random
 from email.parser import BytesHeaderParser
 
-REV = 'B'
+REV = 'C'
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC_SCOPES = ['https://www.googleapis.com/auth/gmail.readonly']
 DST_SCOPES = ['https://www.googleapis.com/auth/gmail.modify']  # import + labels + search, no send
@@ -220,7 +224,7 @@ def cmd_copy(a):
                 log('done.tsv', [i, hit, 'already-there'])
             else:
                 from googleapiclient.http import MediaInMemoryUpload
-                media = MediaInMemoryUpload(raw, mimetype='message/rfc822', resumable=len(raw) > 5_000_000)
+                media = MediaInMemoryUpload(raw, mimetype='message/rfc822', resumable=len(raw) > 5_000_000 or not raw.isascii())
                 r = call(d.users().messages().import_(userId='me', body={'labelIds': sorted(lab)},
                                                      media_body=media, internalDateSource='dateHeader',
                                                      neverMarkSpam=True))
